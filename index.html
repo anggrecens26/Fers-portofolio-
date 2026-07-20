@@ -1,0 +1,513 @@
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ANGGRE | Portfolio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Space Grotesk',sans-serif;
+    background:#FFF9E8;
+    color:#111;
+    line-height:1.6;
+}
+
+:root{
+    --yellow:#FFD93D;
+    --blue:#56CCF2;
+    --pink:#FF6B9A;
+    --green:#8EF28C;
+    --orange:#FF914D;
+    --white:#fff;
+    --black:#111;
+}
+
+section{
+    padding:90px 8%;
+}
+
+.container{
+    max-width:1200px;
+    margin:auto;
+}
+
+h1,h2,h3{
+    font-weight:800;
+    line-height:1.1;
+}
+
+h2{
+    font-size:3rem;
+    margin-bottom:30px;
+}
+
+p{
+    font-size:1.05rem;
+}
+
+nav{
+    position:sticky;
+    top:0;
+    background:var(--yellow);
+    border-bottom:4px solid black;
+    z-index:999;
+}
+
+.nav-wrapper{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 8%;
+}
+
+.logo{
+    font-size:1.7rem;
+    font-weight:800;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+    gap:20px;
+}
+
+nav a{
+    color:#111;
+    text-decoration:none;
+    font-weight:700;
+}
+
+nav a:hover{
+    text-decoration:underline;
+}
+
+/* HERO */
+
+.hero{
+    min-height:90vh;
+    display:flex;
+    align-items:center;
+}
+
+.hero-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:50px;
+    align-items:center;
+}
+
+.hero-text h1{
+    font-size:4.8rem;
+}
+
+.hero-text span{
+    background:var(--pink);
+    padding:4px 12px;
+    border:4px solid black;
+}
+
+.hero-text p{
+    margin:25px 0;
+    max-width:550px;
+}
+
+.btn{
+    display:inline-block;
+    padding:16px 28px;
+    background:var(--blue);
+    border:4px solid black;
+    color:black;
+    font-weight:800;
+    text-decoration:none;
+    box-shadow:8px 8px 0 black;
+    transition:.15s;
+}
+
+.btn:hover{
+    transform:translate(6px,6px);
+    box-shadow:2px 2px 0 black;
+}
+
+.hero-card{
+    background:var(--green);
+    border:4px solid black;
+    padding:40px;
+    box-shadow:12px 12px 0 black;
+    text-align:center;
+}
+
+.avatar{
+    width:170px;
+    height:170px;
+    border-radius:50%;
+    margin:auto;
+    border:5px solid black;
+    background:var(--orange);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:80px;
+    font-weight:800;
+}
+
+/* CARD */
+
+.card{
+    border:4px solid black;
+    box-shadow:8px 8px 0 black;
+    padding:30px;
+    transition:.18s;
+}
+
+.card:hover{
+    transform:translate(-5px,-5px);
+    box-shadow:14px 14px 0 black;
+}
+
+.about .card{
+    background:var(--yellow);
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+}
+
+.skill{
+    background:var(--blue);
+    text-align:center;
+}
+
+.skill h3{
+    margin-bottom:10px;
+}
+
+.project{
+    background:var(--pink);
+}
+
+.project button{
+    margin-top:20px;
+}
+
+.contact .card{
+    background:var(--green);
+    text-align:center;
+}
+
+footer{
+    padding:30px;
+    text-align:center;
+    border-top:4px solid black;
+    background:var(--yellow);
+    font-weight:700;
+}
+
+.reveal{
+    opacity:0;
+    transform:translateY(40px);
+    transition:.6s;
+}
+
+.reveal.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+@media(max-width:900px){
+
+.hero-grid{
+grid-template-columns:1fr;
+}
+
+.grid{
+grid-template-columns:1fr;
+}
+
+.hero-text h1{
+font-size:3.2rem;
+}
+
+h2{
+font-size:2.3rem;
+}
+
+nav ul{
+display:none;
+}
+
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+<div class="nav-wrapper">
+
+<div class="logo">ANGGRE</div>
+
+<ul>
+<li><a href="#about">Tentang</a></li>
+<li><a href="#skills">Skill</a></li>
+<li><a href="#projects">Proyek</a></li>
+<li><a href="#contact">Kontak</a></li>
+</ul>
+
+</div>
+</nav>
+
+<section class="hero">
+
+<div class="container hero-grid">
+
+<div class="hero-text">
+
+<h1>Halo!<br>Saya <span>ANGGRE</span></h1>
+
+<p>
+Selamat datang di website portofolio saya.
+Saya memiliki ketertarikan pada dunia teknologi, desain, dan pengembangan web. Saya senang membuat tampilan yang menarik, responsif, dan interaktif.
+</p>
+
+<a href="#projects" class="btn">
+Lihat Portofolio →
+</a>
+
+</div>
+
+<div class="hero-card">
+
+<div class="avatar">
+A
+</div>
+
+<h2 style="margin-top:25px;font-size:2rem;">Creative Developer</h2>
+
+<p>
+HTML • CSS • JavaScript
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="about reveal" id="about">
+
+<div class="container">
+
+<h2>Tentang Saya</h2>
+
+<div class="card">
+
+<p>
+Halo, saya <strong>ANGGRE</strong>. Saya suka mempelajari teknologi baru serta membuat website modern dengan tampilan unik dan pengalaman pengguna yang menyenangkan.
+Saya percaya bahwa desain yang kuat dipadukan dengan kode yang rapi dapat menghasilkan website yang menarik sekaligus fungsional.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="skills" class="reveal">
+
+<div class="container">
+
+<h2>Skill</h2>
+
+<div class="grid">
+
+<div class="card skill">
+<h3>HTML5</h3>
+<p>Membuat struktur website yang modern dan SEO Friendly.</p>
+</div>
+
+<div class="card skill">
+<h3>CSS3</h3>
+<p>Responsive Design, Flexbox, Grid, Animasi, Neo-Brutalism.</p>
+</div>
+
+<div class="card skill">
+<h3>JavaScript</h3>
+<p>Website interaktif dengan animasi dan fitur dinamis.</p>
+</div>
+
+<div class="card skill">
+<h3>Responsive Design</h3>
+<p>Tampilan optimal di smartphone maupun desktop.</p>
+</div>
+
+<div class="card skill">
+<h3>UI Design</h3>
+<p>Mendesain antarmuka sederhana namun menarik.</p>
+</div>
+
+<div class="card skill">
+<h3>Problem Solving</h3>
+<p>Menyelesaikan masalah melalui solusi kreatif.</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="projects" class="reveal">
+
+<div class="container">
+
+<h2>Proyek</h2>
+
+<div class="grid">
+
+<div class="card project">
+<h3>Portfolio Website</h3>
+<p>Website pribadi dengan desain modern dan responsif.</p>
+<button class="btn demoBtn">Demo</button>
+</div>
+
+<div class="card project">
+<h3>Landing Page</h3>
+<p>Landing page produk dengan fokus pada konversi.</p>
+<button class="btn demoBtn">Demo</button>
+</div>
+
+<div class="card project">
+<h3>Dashboard UI</h3>
+<p>Dashboard sederhana menggunakan HTML CSS JavaScript.</p>
+<button class="btn demoBtn">Demo</button>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="contact reveal" id="contact">
+
+<div class="container">
+
+<h2>Kontak</h2>
+
+<div class="card">
+
+<h3>Mari Terhubung!</h3>
+
+<p>Email : anggre@email.com</p>
+
+<p>Instagram : @anggre</p>
+
+<p>GitHub : github.com/anggre</p>
+
+<br>
+
+<a href="mailto:anggre@email.com" class="btn">
+Hubungi Saya
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+<footer>
+
+© 2026 ANGGRE • Built with HTML, CSS & JavaScript
+
+</footer>
+
+<script>
+
+// Efek muncul saat scroll
+const reveals=document.querySelectorAll(".reveal");
+
+function revealScroll(){
+
+reveals.forEach(item=>{
+
+const top=item.getBoundingClientRect().top;
+
+if(top<window.innerHeight-120){
+
+item.classList.add("show");
+
+}
+
+});
+
+}
+
+window.addEventListener("scroll",revealScroll);
+revealScroll();
+
+// Interaksi tombol proyek
+const demoButtons=document.querySelectorAll(".demoBtn");
+
+demoButtons.forEach(btn=>{
+
+btn.addEventListener("click",()=>{
+
+const oldText=btn.innerText;
+
+btn.innerText="✔ Dibuka";
+
+btn.style.background="#FFD93D";
+
+setTimeout(()=>{
+btn.innerText=oldText;
+btn.style.background="#56CCF2";
+},1200);
+
+});
+
+});
+
+// Hover kartu lebih hidup
+const cards=document.querySelectorAll(".card");
+
+cards.forEach(card=>{
+
+card.addEventListener("mouseenter",()=>{
+
+card.style.rotate=(Math.random()*4-2)+"deg";
+
+});
+
+card.addEventListener("mouseleave",()=>{
+
+card.style.rotate="0deg";
+
+});
+
+});
+
+</script>
+
+</body>
+</html>
+```
+  
